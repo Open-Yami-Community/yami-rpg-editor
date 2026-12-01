@@ -130,6 +130,22 @@ jobs:
           git rebase origin/main
           git push origin HEAD:main
 
+      - name: Fetch shared resource packs
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $names = @('electron-win-x64_pack.zip', 'electron-mac-universal.app_pack.zip')
+          foreach ($name in $names) {
+            if (Test-Path "build/resources/$name") {
+              continue
+            }
+            gh release download win --pattern $name --dir build/resources
+            if ($LASTEXITCODE -ne 0) {
+              Write-Warning "Resource not available: $name"
+            }
+          }
+
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
@@ -140,3 +156,4 @@ jobs:
           files: |
             build/*.exe
             build/*.zip
+            build/resources/*.zip
