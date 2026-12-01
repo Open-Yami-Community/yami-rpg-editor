@@ -3,25 +3,25 @@
     "path": "arpg-ts-chinese",
     "realPath": "Project/Templates/arpg-ts-chinese",
     "version": "1.0.22",
-    "md5": "a573c48955cb9d112ec3d9a7bda673c7",
-    "sha1": "d0c3a19d3e35d96b251f0e3a32e19d041498a5d7",
-    "sha256": "abe4ceccbdc0bdc52b547faf5376e8a1e2546bea05afd3e8ac16934f8b75e07c"
+    "md5": "a1ebdd3dd09b5d6fbe4e14cc0d640c38",
+    "sha1": "367b16a1fe6ff9e67a52513000d628fb82c59a7b",
+    "sha256": "03f4dcd10c1070ae4aa3e481de794eab5197e81809003577281cd9ac29decd83"
   },
   {
     "path": "arpg-ts-english",
     "realPath": "Project/Templates/arpg-ts-english",
     "version": "1.0.22",
-    "md5": "c9416a98f564dff7ef117a06e10f0c41",
-    "sha1": "ba32af107357d533da64274ac94e9df64093a104",
-    "sha256": "936d55b0c1cd320d31fd742e2e9c3798cffc4d150db413d8bec2cda9a1e9d7c3"
+    "md5": "5a08a0fce8abb20009af3ba3e27bdb29",
+    "sha1": "99fe543a3c5b2144ead64ef38c6994d34502cac7",
+    "sha256": "0ef089f8bfa4a2172413a7304eb460ee2ad7b3449bc1f5c01583ea2d86413547"
   },
   {
     "path": "arpg-ts-update",
     "realPath": "Project/Templates/arpg-ts-update",
     "version": "1.0.7",
-    "md5": "91dbb9a6578fd24ed54e950f2ad78699",
-    "sha1": "bf6239f34d7f5c24b077c68b6ebe47119c20779f",
-    "sha256": "e69e6b7de719da3f4652508cda2d6d8a45ef91922589f11c615dcabdba53ca9d"
+    "md5": "2afac9d8cc54b9735d87c82758193af8",
+    "sha1": "a6de48ed09526568b9c7748eb35d262887d1b917",
+    "sha256": "c57a8b0ed36b12882e8ecfdb9796e024646ec65830958a0a01a1d932e99b5816"
   },
   {
     "path": "electron-mac-universal.app",
@@ -43,16 +43,16 @@
     "path": "script",
     "realPath": "Project/Templates/script",
     "version": "1.0.0",
-    "md5": "ae743188e582c8f5674ccd083da1e3ed",
-    "sha1": "268d0864cd0e76b630e43a9841c7c48788c04553",
-    "sha256": "c1a97356f367a3e9d64550dad652eef70d6bcce4522a65ccaa9a85c4de9d8455"
+    "md5": "4bc96f1c28dacc49c9f3c076b5ed34ca",
+    "sha1": "6b1e80ae4d4a3c6e634dc5b1df6e5c016df32629",
+    "sha256": "85f7d69f5392c882edf9f429998b1177661702f885d3e4694da7d7c8d5598e26"
   },
   {
     "path": "Apk",
     "realPath": "Project/Apk",
     "version": "1.0.0",
-    "md5": "c23ab2c10efb9c9dc6c9fdd6694d2478",
-    "sha1": "b576a0cfafd60b009ecc16847b4cafd46919598a",
-    "sha256": "4093f193f139e60d3b6d98c31570a3f52c3e6e02fc6acdbfc0756b5fa7a870d2"
+    "md5": "b3c202b732c15439552099cf347e3ab9",
+    "sha1": "4829fbf85aff89fb3555b0e89e209a449f6f0daf",
+    "sha256": "736a843940282ca154823f935993cd6d30a0b089dea760469be4d1a84fa273a7"
   }
 ]
