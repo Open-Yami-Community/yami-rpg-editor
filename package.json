@@ -39,11 +39,11 @@
 	},
 	"dependencies": {
 		"@typescript/typescript-win32-x64": "7.1.0-dev.20260724.1",
-		"axios": "^1.16.1",
+		"axios": "^1.21.1",
 		"exceljs": "^4.4.0",
-		"fs-extra": "^11.3.5",
-		"koa": "^3.2.1",
-		"markdown-it": "^14.2.0",
+		"fs-extra": "^11.4.1",
+		"koa": "^3.3.0",
+		"markdown-it": "^15.0.3",
 		"mime-types": "^3.0.2",
 		"monaco-editor": "^0.55.1",
 		"qrcode": "^1.5.4",
@@ -52,37 +52,27 @@
 		"typescript": "7.1.0-dev.20260728.1",
 		"uglify-js": "^3.19.3",
 		"xml2js": "^0.6.2",
-		"yauzl": "^3.3.1"
+		"yauzl": "^3.4.0"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "^21.0.1",
-		"@commitlint/config-conventional": "^21.0.1",
-		"@types/node": "^22.19.19",
-		"@vitejs/plugin-legacy": "^8.2.1",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
+		"@types/node": "^22.20.7",
+		"@vitejs/plugin-legacy": "^8.2.4",
 		"archiver": "^7.0.1",
-		"concurrently": "^10.0.3",
+		"concurrently": "^10.0.7",
 		"cross-env": "^10.1.0",
 		"electron": "^20.3.12",
 		"electron-builder": "^25.1.8",
 		"husky": "^9.1.7",
 		"lint-staged": "^16.4.0",
 		"oxfmt": "^0.60.0",
-		"oxlint": "^1.75.0",
-		"oxlint-tsgolint": "^7.0.2001",
-		"vite": "^8.1.5",
-		"wait-on": "^9.0.10"
+		"oxlint": "^1.95.0",
+		"oxlint-tsgolint": "^7.0.2009",
+		"vite": "^8.4.0",
+		"wait-on": "^9.5.1"
 	},
 	"packageManager": "pnpm@12.25.1",
-	"pnpm": {
-		"onlyBuiltDependencies": [
-			"electron",
-			"sharp"
-		],
-		"overrides": {
-			"electron-builder-squirrel-windows": "25.1.8",
-			"dmg-builder": "25.1.8"
-		}
-	},
 	"build": {
 		"appId": "com.open.yami.rpgeditor",
 		"electronVersion": "43.2.0",
