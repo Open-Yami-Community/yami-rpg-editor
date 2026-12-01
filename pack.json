@@ -1,31 +1,31 @@
 [
   {
     "path": "arpg-ts-chinese",
-    "realPath": "F:\\ex\\yami\\yami-rpg-editor\\Project\\Templates\\arpg-ts-chinese",
+    "realPath": "Project/Templates/arpg-ts-chinese",
     "version": "1.0.22",
-    "md5": "f2746475a29f15ad5c0473a551cc89b9",
-    "sha1": "80e0bb8babba64466a2976c1637582abc54fa63c",
-    "sha256": "31ceedf2360cc6573ce5de3426b5da085bad0ddb33b4c700fb06dedfe5aac976"
+    "md5": "a573c48955cb9d112ec3d9a7bda673c7",
+    "sha1": "d0c3a19d3e35d96b251f0e3a32e19d041498a5d7",
+    "sha256": "abe4ceccbdc0bdc52b547faf5376e8a1e2546bea05afd3e8ac16934f8b75e07c"
   },
   {
     "path": "arpg-ts-english",
-    "realPath": "F:\\ex\\yami\\yami-rpg-editor\\Project\\Templates\\arpg-ts-english",
+    "realPath": "Project/Templates/arpg-ts-english",
     "version": "1.0.22",
-    "md5": "90c7f0a69983b9ef7d85c91525257e0c",
-    "sha1": "a8de4d535c4be6075bf557902fed578b53d38ca6",
-    "sha256": "8e6b7ca2d71a8815dcfb1d213bc92b6a825922b03950bd5878e0bbadb9f850a8"
+    "md5": "c9416a98f564dff7ef117a06e10f0c41",
+    "sha1": "ba32af107357d533da64274ac94e9df64093a104",
+    "sha256": "936d55b0c1cd320d31fd742e2e9c3798cffc4d150db413d8bec2cda9a1e9d7c3"
   },
   {
     "path": "arpg-ts-update",
-    "realPath": "F:\\ex\\yami\\yami-rpg-editor\\Project\\Templates\\arpg-ts-update",
+    "realPath": "Project/Templates/arpg-ts-update",
     "version": "1.0.7",
-    "md5": "5f87213879fe163351daa81f634dae4a",
-    "sha1": "5591dfaac1f5958be331b3c1a941cbf9833681b6",
-    "sha256": "126c0e127ae12d3b2c64a720ec7a66f384424fa5217d897323af2ed17bcef258"
+    "md5": "91dbb9a6578fd24ed54e950f2ad78699",
+    "sha1": "bf6239f34d7f5c24b077c68b6ebe47119c20779f",
+    "sha256": "e69e6b7de719da3f4652508cda2d6d8a45ef91922589f11c615dcabdba53ca9d"
   },
   {
     "path": "electron-mac-universal.app",
-    "realPath": "F:\\ex\\yami\\yami-rpg-editor\\Project\\Templates\\electron-mac-universal.app",
+    "realPath": "Project/Templates/electron-mac-universal.app",
     "version": "1.0.2",
     "md5": "613a20d326c9b444ca0f7a04211eec7b",
     "sha1": "7859a1a36ff40bda8b13f3ebdb0f97a4913abca9",
@@ -33,7 +33,7 @@
   },
   {
     "path": "electron-win-x64",
-    "realPath": "F:\\ex\\yami\\yami-rpg-editor\\Project\\Templates\\electron-win-x64",
+    "realPath": "Project/Templates/electron-win-x64",
     "version": "1.0.2",
     "md5": "08613f0de5a47d416fabae25d710addd",
     "sha1": "93b89120f6567671c4792846149c14d52de222ba",
@@ -41,18 +41,18 @@
   },
   {
     "path": "script",
-    "realPath": "F:\\ex\\yami\\yami-rpg-editor\\Project\\Templates\\script",
+    "realPath": "Project/Templates/script",
     "version": "1.0.0",
-    "md5": "dbbcfa16dc764296c5749ecb806dbc3a",
-    "sha1": "1889239b729e5d77af2bc163f0b42f086484349f",
-    "sha256": "83577daf4fa43f8fa4d2048619924cd1632d38ec9846b0df54fce05762be2d2e"
+    "md5": "ae743188e582c8f5674ccd083da1e3ed",
+    "sha1": "268d0864cd0e76b630e43a9841c7c48788c04553",
+    "sha256": "c1a97356f367a3e9d64550dad652eef70d6bcce4522a65ccaa9a85c4de9d8455"
   },
   {
     "path": "Apk",
     "realPath": "Project/Apk",
     "version": "1.0.0",
-    "md5": "5ea1d2037c87190a6da0ddd1354213fb",
-    "sha1": "1167cf91012a0b2617901d3a979b80295f52ec13",
-    "sha256": "8c473c3ef629c0c729104410044d36039cebbe5402953ed10ac0a7aa061a070e"
+    "md5": "c23ab2c10efb9c9dc6c9fdd6694d2478",
+    "sha1": "b576a0cfafd60b009ecc16847b4cafd46919598a",
+    "sha256": "4093f193f139e60d3b6d98c31570a3f52c3e6e02fc6acdbfc0756b5fa7a870d2"
   }
 ]
