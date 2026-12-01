@@ -1,0 +1,142 @@
+name: Release Community
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-community
+  cancel-in-progress: false
+
+env:
+  ELECTRON_MIRROR: https://github.com/electron/electron/releases/download/
+  CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read Community version
+        id: meta
+        shell: pwsh
+        run: |
+          $version = node -p "require('./Project/Script/module/packmeta.json').Community"
+          if ([string]::IsNullOrWhiteSpace($version)) {
+            throw 'Community version not found in Project/Script/module/packmeta.json'
+          }
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          Write-Host "Community version: $version"
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile --registry=https://registry.npmjs.org/
+
+      - name: Build
+        run: pnpm run build:all
+
+      - name: Package installer and zip
+        run: pnpm exec electron-builder --win nsis zip --x64 --publish never
+
+      - name: Build resources
+        run: pnpm run buildres
+
+      - name: Merge pack metadata
+        shell: pwsh
+        run: |
+          $script = @'
+          const fs = require('fs');
+          const { execSync } = require('child_process');
+
+          let previous = [];
+          try {
+            previous = JSON.parse(execSync('git show HEAD:pack.json', { encoding: 'utf8' }));
+          } catch {
+            previous = [];
+          }
+
+          const fresh = JSON.parse(fs.readFileSync('pack.json', 'utf8'));
+          const merged = new Map(previous.map((item) => [item.path, item]));
+          for (const item of fresh) merged.set(item.path, item);
+
+          const result = Array.from(merged.values()).map((item) => ({
+            ...item,
+            realPath: item.path === 'Apk' ? 'Project/Apk' : `Project/Templates/${item.path}`
+          }));
+
+          fs.writeFileSync('pack.json', JSON.stringify(result, null, 2));
+          '@
+          Set-Content -Path "$env:RUNNER_TEMP\merge-pack.js" -Value $script -Encoding utf8
+          node "$env:RUNNER_TEMP\merge-pack.js"
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: build/*.exe
+          if-no-files-found: error
+
+      - name: Upload zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: portable-zip
+          path: build/*.zip
+          if-no-files-found: error
+
+      - name: Upload resources to win channel
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view win *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create win --title "release win" --notes "Resource channel"
+          }
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Failed to prepare win release'
+          }
+          gh release upload win (Get-ChildItem build/resources/*.zip).FullName --clobber
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Failed to upload resources'
+          }
+
+      - name: Commit pack metadata
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pack.json
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host 'pack.json unchanged'
+            exit 0
+          }
+          git commit --no-verify -m "chore(resources): update pack.json"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.version }}
+          name: ${{ steps.meta.outputs.version }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            build/*.exe
+            build/*.zip

@@ -18,6 +18,7 @@
 		"commitlint": "commitlint --config commitlint.config.js --edit ",
 		"build:win": "pnpm run build:all && electron-builder --dir --win --x64",
 		"build:winexe": "pnpm run build:all && electron-builder --win --x64",
+		"build:winzip": "pnpm run build:all && electron-builder --win zip --x64",
 		"build:linux": "pnpm run build:all && electron-builder --dir --linux --x64",
 		"build:linuxexe": "pnpm run build:all && electron-builder --linux --x64",
 		"build:mac": "pnpm run build:all && electron-builder --dir --mac --x64",
