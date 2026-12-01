@@ -75,7 +75,10 @@
 	"packageManager": "pnpm@12.25.1",
 	"build": {
 		"appId": "com.open.yami.rpgeditor",
-		"electronVersion": "43.2.0",
+		"electronVersion": "20.3.12",
+		"electronDownload": {
+			"mirror": "https://npmmirror.com/mirrors/electron/"
+		},
 		"directories": {
 			"buildResources": "Assets",
 			"output": "./build"
