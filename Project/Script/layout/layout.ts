@@ -100,6 +100,12 @@ Layout.initialize = function () {
 		type: 'json'
 	}).then((config) => {
 		this.default = config.layout;
+		const layout = this.layout;
+		if (layout) {
+			for (const key in this.default) {
+				layout[key] ??= this.default[key];
+			}
+		}
 	});
 
 	this.focusableSelector = `
@@ -501,6 +507,9 @@ Layout.updateHint = function (location) {
 
 Layout.getKeyGroups = (function IIFE() {
 	const find = (list, node) => {
+		if (!node) {
+			return list;
+		}
 		if (node.split !== undefined) {
 			for (const group of node.childNodes) {
 				if (group.tagName === 'GROUP') {
@@ -513,7 +522,8 @@ Layout.getKeyGroups = (function IIFE() {
 		return list;
 	};
 	return function () {
-		return find([], this.manager.active.childNodes[0]);
+		const { active } = this.manager;
+		return active ? find([], active.childNodes[0]) : [];
 	};
 })();
 
@@ -627,9 +637,13 @@ Layout.saveLayoutScheme = (function IIFE() {
 })();
 
 Layout.loadLayoutScheme = function (key) {
-	const scheme = Layout.layout[key];
+	const layout = Layout.layout ?? (Layout.layout = {});
+	const scheme = layout[key] ?? (layout[key] = Layout.default?.[key]);
 	const page = this.manager.active;
-	if (page.scheme !== scheme) {
+	if (!scheme || !page) {
+		return;
+	}
+	if (page.scheme !== scheme || !page.childNodes[0]) {
 		page.scheme = scheme;
 		this.createGroups(scheme, page.clear());
 		this.updateGroups();
@@ -668,7 +682,14 @@ Layout.saveToConfig = function (config) {
 };
 
 Layout.loadFromConfig = function (config) {
-	this.layout = config.layout;
+	const layout = (config.layout ??= {});
+	const defaults = this.default;
+	if (defaults) {
+		for (const key in defaults) {
+			layout[key] ??= defaults[key];
+		}
+	}
+	this.layout = layout;
 };
 
 Layout.windowResize = function (event) {
